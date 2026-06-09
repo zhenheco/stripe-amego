@@ -1,0 +1,66 @@
+{
+  "name": "@zhenheco/stripe-amego",
+  "version": "0.1.0",
+  "description": "Stripe payments + self-hosted Amego Taiwan e-invoicing for Cloudflare Workers (fetch + Web Crypto, no Node SDK).",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./hono": {
+      "types": "./dist/hono.d.ts",
+      "default": "./dist/hono.js"
+    },
+    "./migration": {
+      "types": "./dist/invoice/migration.d.ts",
+      "default": "./dist/invoice/migration.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "stripe",
+    "amego",
+    "einvoice",
+    "電子發票",
+    "taiwan",
+    "cloudflare-workers",
+    "invoice",
+    "payments",
+    "hono"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run build",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhenheco/stripe-amego.git"
+  },
+  "homepage": "https://github.com/zhenheco/stripe-amego#readme",
+  "bugs": {
+    "url": "https://github.com/zhenheco/stripe-amego/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250410.0",
+    "miniflare": "^4.20250410.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}

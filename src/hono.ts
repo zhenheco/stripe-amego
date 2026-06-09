@@ -1,4 +1,4 @@
-// @zhenheco/stripe-amego/hono — thin Hono adapter.
+// @zhenheco/payment-kit/hono — thin Hono adapter.
 //
 // Most hosts compose the package primitives inside their own webhook handler (they own the
 // business side effects: granting credits, activating subscriptions). This adapter is an

@@ -1,7 +1,7 @@
 {
-  "name": "@zhenheco/stripe-amego",
-  "version": "0.1.0",
-  "description": "Stripe payments + self-hosted Amego Taiwan e-invoicing for Cloudflare Workers (fetch + Web Crypto, no Node SDK).",
+  "name": "@zhenheco/payment-kit",
+  "version": "0.2.0",
+  "description": "Stripe + PAYUNi payments to Amego Taiwan e-invoicing for Cloudflare Workers (fetch + Web Crypto, no Node SDK).",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -17,6 +17,10 @@
     "./migration": {
       "types": "./dist/invoice/migration.d.ts",
       "default": "./dist/invoice/migration.js"
+    },
+    "./payuni": {
+      "types": "./dist/payuni/index.d.ts",
+      "default": "./dist/payuni/index.js"
     }
   },
   "files": [
@@ -45,14 +49,32 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zhenheco/stripe-amego.git"
+    "url": "git+https://github.com/zhenheco/payment-kit.git"
   },
-  "homepage": "https://github.com/zhenheco/stripe-amego#readme",
+  "homepage": "https://github.com/zhenheco/payment-kit#readme",
   "bugs": {
-    "url": "https://github.com/zhenheco/stripe-amego/issues"
+    "url": "https://github.com/zhenheco/payment-kit/issues"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./hono": {
+        "types": "./dist/hono.d.ts",
+        "default": "./dist/hono.js"
+      },
+      "./migration": {
+        "types": "./dist/invoice/migration.d.ts",
+        "default": "./dist/invoice/migration.js"
+      },
+      "./payuni": {
+        "types": "./dist/payuni/index.d.ts",
+        "default": "./dist/payuni/index.js"
+      }
+    }
   },
   "dependencies": {
     "zod": "^4.3.6"

@@ -1,4 +1,4 @@
-// @zhenheco/stripe-amego/migration — canonical `invoices` SSOT schema as a string.
+// @zhenheco/payment-kit/migration — canonical `invoices` SSOT schema as a string.
 //
 // The SQL is inlined here (mirror of ./migration.sql) so Workers consumers can apply it
 // without a bundler asset import. Keep this in sync with ./migration.sql.

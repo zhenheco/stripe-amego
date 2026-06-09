@@ -1,4 +1,4 @@
-// @zhenheco/stripe-amego — reusable Stripe + self-hosted Amego invoicing for CF Workers.
+// @zhenheco/payment-kit — reusable Stripe + PAYUNi + Amego invoicing for CF Workers.
 //
 // The package owns the GENERIC invoice + Amego + Stripe-primitives. Hosts keep their own
 // project-specific webhook side effects (granting credits, activating subscriptions) and

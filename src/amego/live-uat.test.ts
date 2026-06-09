@@ -12,13 +12,16 @@ import { describe, expect, it } from "vitest";
 import type { AmegoConfig, AmegoBuyer } from "./types";
 import { issueInvoice, mofVerifyUrl, voidInvoice } from "./client";
 
-declare const process: { env: Record<string, string | undefined> };
+const liveEnv =
+  (globalThis as typeof globalThis & {
+    process?: { env?: Record<string, string | undefined> };
+  }).process?.env ?? {};
 
-const RUN = process.env.RUN_AMEGO_LIVE === "1";
+const RUN = liveEnv.RUN_AMEGO_LIVE === "1";
 const config: AmegoConfig = {
-  appKey: process.env.AMEGO_TEST_APP_KEY ?? "",
-  merchantId: process.env.AMEGO_TEST_MERCHANT_ID ?? "",
-  endpoint: process.env.AMEGO_TEST_ENDPOINT ?? "https://invoice-api.amego.tw",
+  appKey: liveEnv.AMEGO_TEST_APP_KEY ?? "",
+  merchantId: liveEnv.AMEGO_TEST_MERCHANT_ID ?? "",
+  endpoint: liveEnv.AMEGO_TEST_ENDPOINT ?? "https://invoice-api.amego.tw",
 };
 const run = RUN && config.appKey && config.merchantId ? describe : describe.skip;
 
